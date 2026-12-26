@@ -561,3 +561,23 @@ h2 { font-size:clamp(40px,4.4vw,82px); line-height:1.07; letter-spacing:-.055em;
 .real-answer {white-space:pre-wrap;color:#eeefea}
 .checked {border-top:1px solid #ffffff24;padding-top:16px;margin-top:24px;color:#b9bfce;font-size:.92em}.checked b {display:block;color:#9ebfff}.real-answer pre {margin:0;white-space:pre-wrap;background:#20222a;color:#c9dcff;font: .92em/1.5 Consolas, monospace;border-radius:10px;padding:14px}
 @media(max-width:900px){.chat-info{position:static}.transcripts{grid-template-columns:100%;gap:24px;padding-top:55px;margin-top:55px}.chat-info p{max-width:48ch}.chat-picker button{font-size:13px;padding:11px 14px}.real-question{width:97%}}
+
+/* User-initiated trailer with the MP4 link retained as a fallback. */
+#film-player {
+  background:#080a0f; color:white; padding:0; border:1px solid #ffffff24;
+  border-radius:18px; width:min(94vw,1300px,calc((94dvh - 54px) * 16 / 9));
+  max-width:100%; overflow:hidden; box-shadow:0 28px 90px #070d2559;
+}
+#film-player::backdrop {background:#070b15cc; backdrop-filter:blur(14px)}
+.film-bar {display:flex; align-items:center; gap:16px; height:52px; padding:0 8px 0 19px; font-size:14px}
+.film-bar a {margin-left:auto; color:#bfceea; font-size:13px}
+.film-bar a:hover {color:white; text-decoration:underline}
+.film-bar button {display:grid;place-items:center; width:38px; height:38px; border-radius:50%; background:#ffffff15}
+.film-bar button:hover {background:#ffffff33}
+#film-player video {display:block; width:100%; height:auto; aspect-ratio:16/9; background:#07090c}
+@media (max-width:735px) {
+  .hero .down {display:inline-flex; position:static; align-self:center; min-height:44px;
+    margin-top:8px; color:var(--blue); font-size:14px; z-index:1}
+  .film-bar {gap:8px; padding-left:12px; font-size:13px}
+  .film-bar a {font-size:12px}
+}

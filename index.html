@@ -7,7 +7,7 @@
   <meta name="description" content="Kimi Desktop by BaToN41cK. Локальный ассистент для Windows с чатом, голосом и анализом экрана.">
   <title>Kimi Desktop by BaToN41cK</title>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="site.css?v=dialog4">
+  <link rel="stylesheet" href="site.css?v=chrome58">
   <script defer src="assets/lucide.min.js"></script>
   <script defer src="assets/gsap.min.js"></script>
   <script defer src="assets/ScrollTrigger.min.js"></script>
@@ -15,6 +15,7 @@
   <script defer src="mascot.js?v=jump3"></script>
   <script defer src="pad.js"></script>
   <script defer src="site.js?v=dialog4"></script>
+  <script defer src="trailer-player.js"></script>
 </head>
 <body>
   <a class="skip" href="#interface">Перейти к интерфейсу</a>
@@ -63,7 +64,7 @@
         </figcaption>
         <span class="sr-only">Синий маскот прыгает по буквам K, i, m и становится точкой над последней i.</span>
       </figure>
-      <a class="down" href="Kimi-Desktop.mp4?v=full36" target="_blank" rel="noopener"><i data-lucide="play"></i> Смотреть ролик · 0:36</a>
+      <a class="down" data-trailer aria-haspopup="dialog" href="Kimi-Desktop.mp4?v=chrome58" target="_blank" rel="noopener"><i data-lucide="play"></i> Смотреть ролик · 0:58</a>
     </section>
 
     </div>
@@ -206,9 +207,20 @@
   </main>
 
   <footer class="footer wrap">
-    <a href="Kimi-Desktop.mp4?v=full36" target="_blank" rel="noopener">Смотреть ролик · 0:36</a><span>Kimi Desktop <a href="https://github.com/BaToN41cK" target="_blank" rel="noopener">by BaToN41cK</a></span>
+    <a data-trailer aria-haspopup="dialog" href="Kimi-Desktop.mp4?v=chrome58" target="_blank" rel="noopener">Смотреть ролик · 0:58</a><span>Kimi Desktop <a href="https://github.com/BaToN41cK" target="_blank" rel="noopener">by BaToN41cK</a></span>
     <a class="footer-up" href="#home">Наверх <i data-lucide="arrow-up"></i></a>
   </footer>
+
+  <dialog id="film-player" aria-label="Трейлер Kimi Desktop">
+    <div class="film-bar">
+      <strong>Kimi Desktop</strong>
+      <a href="Kimi-Desktop.mp4?v=chrome58" target="_blank" rel="noopener">Открыть MP4</a>
+      <button type="button" aria-label="Закрыть ролик" autofocus><i data-lucide="x"></i></button>
+    </div>
+    <video controls playsinline preload="none" width="1600" height="900" aria-label="Kimi Desktop, 58 секунд">
+      <track kind="captions" src="trailer-ru.vtt" srclang="ru" label="Русский">
+    </video>
+  </dialog>
 
   <dialog class="demo" aria-label="Веб-демо Kimi Desktop">
     <div class="demo-top">
