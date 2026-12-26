@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="Kimi Desktop by BaToN41cK. Локальный ассистент для Windows с чатом, голосом и анализом экрана.">
+  <title>Kimi Desktop by BaToN41cK</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="site.css?v=dialog4">
+  <script defer src="assets/lucide.min.js"></script>
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="assets/ScrollTrigger.min.js"></script>
+  <script defer src="assets/three.min.js"></script>
+  <script defer src="mascot.js?v=jump3"></script>
+  <script defer src="pad.js"></script>
+  <script defer src="site.js?v=dialog4"></script>
+</head>
+<body>
+  <a class="skip" href="#interface">Перейти к интерфейсу</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#home" aria-label="Kimi Desktop, к началу">
+        <img src="assets/logo.png" width="36" height="36" alt="">
+        <span>Kimi Desktop</span>
+      </a>
+      <nav aria-label="По сайту">
+        <a href="#interface">Интерфейс</a>
+        <a href="#chats">Диалоги</a>
+        <a href="#local">Модели</a>
+        <a href="#get">Скачать</a>
+      </nav>
+      <a class="github" href="https://github.com/BaToN41cK/kimi-desktop" target="_blank" rel="noopener">
+        <i data-lucide="github"></i> GitHub <i data-lucide="arrow-up-right"></i>
+      </a>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="jump-track">
+    <section class="hero wrap" aria-labelledby="product-name">
+      <div class="intro">
+        <div class="product">
+          <h1 id="product-name">Kimi Desktop</h1>
+          <a class="byline" href="https://github.com/BaToN41cK" target="_blank" rel="noopener">by <b>BaToN41cK</b><i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <p>Локальный ИИ для Windows. Чат, голос и&nbsp;работа с&nbsp;файлами в&nbsp;одном окне.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="native/index.html?mode=chat" data-demo="chat"><i data-lucide="play"></i> Открыть демо</a>
+          <a class="text-link" href="#get"><i data-lucide="download"></i> Скачать</a>
+        </div>
+      </div>
+      <figure class="scene" id="mascot-scene">
+        <div class="scene-view" aria-hidden="true">
+          <img class="scene-poster" src="assets/word.webp" alt="" width="1440" height="730">
+          <canvas id="mascot-canvas"></canvas>
+          <div class="fallback-ball"></div>
+        </div>
+        <figcaption class="scene-controls">
+          <span class="scroll-hint"><i data-lucide="arrow-down"></i> Листайте вниз</span>
+          <div class="film-progress" aria-hidden="true"><span></span></div>
+          
+        </figcaption>
+        <span class="sr-only">Синий маскот прыгает по буквам K, i, m и становится точкой над последней i.</span>
+      </figure>
+      <a class="down" href="Kimi-Desktop.mp4" target="_blank" rel="noopener"><i data-lucide="play"></i> Смотреть ролик · 0:37</a>
+    </section>
+
+    </div>
+    <section id="interface" class="interface" aria-labelledby="interface-title">
+      <div class="wrap">
+        <div class="section-top">
+          <h2 id="interface-title">Рабочее пространство</h2>
+          <a class="try" href="native/index.html?mode=chat" data-demo="chat">Попробовать в браузере <i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <div class="workspace" id="workspace">
+          <div class="workbar">
+            <div class="view-tabs" role="tablist" aria-label="Разделы Kimi Desktop">
+              <button type="button" role="tab" id="tab-chat" aria-selected="true" aria-controls="work-view" data-view="chat"><i data-lucide="messages-square"></i> Чат</button>
+              <button type="button" role="tab" id="tab-tools" aria-selected="false" aria-controls="work-view" tabindex="-1" data-view="tools"><i data-lucide="scan-line"></i> Инструменты</button>
+              <button type="button" role="tab" id="tab-memory" aria-selected="false" aria-controls="work-view" tabindex="-1" data-view="memory"><i data-lucide="brain"></i> Память</button>
+              <button type="button" role="tab" id="tab-models" aria-selected="false" aria-controls="work-view" tabindex="-1" data-view="models"><i data-lucide="cpu"></i> Модели</button>
+            </div>
+            <a class="expand" href="native/index.html?mode=chat" data-demo="chat" aria-label="Открыть выбранный раздел в веб-демо"><i data-lucide="maximize-2"></i> <span>Развернуть</span></a>
+          </div>
+          <div class="work-pass" role="tabpanel" id="work-view" aria-labelledby="tab-chat">
+            <picture class="work-shot" id="work-shot"><source media="(max-width: 735px)" srcset="native/chat-small.webp"><img src="native/chat.webp" width="1280" height="788" alt="Интерфейс чата Kimi Desktop"></picture>
+          </div>
+        </div>
+        <div class="view-caption">
+          <h3 id="view-title">Чат и вложения</h3>
+          <p id="view-detail">Добавляйте изображения и файлы к вопросу. Переписывайте отправленное сообщение, чтобы продолжить разговор в новой ветке.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad-section" id="shortcuts" aria-labelledby="pad-title">
+      <div class="wrap pad-grid">
+        <div class="pad-copy">
+          <h2 id="pad-title">Одна клавиша<br>до задачи</h2>
+          <p>Нажмите на микрофон, чтобы посмотреть голосовой режим. Папка открывает проекты, ручка — выбор модели.</p>
+        <div class="key-links" aria-label="Открыть раздел демо">
+          <a data-demo="chat" href="native/index.html?mode=chat">Чат</a>
+          <a data-demo="tools" href="native/index.html?mode=tools">Инструменты</a>
+          <a data-demo="voice" href="native/index.html?mode=voice">Голос</a>
+          <a data-demo="projects" href="native/index.html?mode=projects">Проекты</a>
+          <a data-demo="memory" href="native/index.html?mode=memory">Память</a>
+          <a data-demo="models" href="native/index.html?mode=models">Модели</a>
+        </div>
+        </div>
+        <div class="pad" aria-hidden="true">
+          <div class="pad-view">
+            <img width="920" height="740" src="assets/stage.webp" alt="" loading="lazy">
+            <canvas></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="local" id="local" aria-labelledby="local-title">
+      <div class="wrap local-layout">
+        <div class="local-copy">
+          <h2 id="local-title">Свои модели<br>на своём ПК</h2>
+          <p>Добавьте файл GGUF, выберите модель для чата или звонка и начните разговор. В локальном режиме ответы генерирует ваш компьютер.</p>
+          <a href="native/index.html?mode=models" class="btn pale" data-demo="models">Открыть Model Center <i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <div class="captures">
+          <a id="original-shot" href="assets/gguf-verified.png" target="_blank" rel="noopener" aria-label="Открыть снимок окна Windows в полном размере">
+            <img id="win-image" width="1475" height="975" loading="lazy" src="assets/gguf-verified.png" alt="Проверка GGUF в Kimi Desktop для Windows">
+            <span><i data-lucide="maximize-2"></i></span>
+          </a>
+          <div class="capture-bar">
+            <button type="button" class="prev-shot" aria-label="Предыдущий снимок"><i data-lucide="arrow-left"></i></button>
+            <p aria-live="polite"><small id="capture-count">01 / 03</small> <span id="capture-caption">Проверка GGUF</span></p>
+            <button type="button" class="next-shot" aria-label="Следующий снимок"><i data-lucide="arrow-right"></i></button>
+          </div>
+          <p class="shot-source">Снимки приложения для Windows · Тестовый профиль</p>
+        </div>
+      </div>
+      <div class="wrap transcripts" id="chats">
+        <div class="chat-info"><h2>Диалоги с моделями</h2>
+          <p>Qwen пишет алгоритм для видеомонтажа. Ling помогает разобраться с конфликтом версий. Оба ответа получены локально и приведены без правок.</p>
+          <div class="chat-picker" role="group" aria-label="Выбор диалога">
+            <button type="button" aria-pressed="true" aria-controls="example-0">Qwen3 1.7B</button><button type="button" aria-pressed="false" aria-controls="example-1">Ling 3.0 Tiny</button>
+          </div>
+        </div>
+        <div class="transcript-body" aria-live="polite"><article id="example-0" class="real-thread" >
+<h3>Монтаж без пересечений</h3>
+<p class="real-question">Видеоредактор получил несортированные интервалы записи. Напиши функцию merge_intervals на Python, которая объединит пересекающиеся и соприкасающиеся отрезки за O(n log n). Учти пустой список и вложенные интервалы. Дай код и пример для [(8, 12), (1, 5), (2, 3), (5, 9)]. Спроси, как обрабатывать паузы между клипами.</p>
+<div class="responder"><img src="assets/logo.png" width="27" height="27" alt="">Qwen3 1.7B</div>
+<div class="real-answer">Функция merge_intervals на Python:
+
+<pre>def merge_intervals(intervals):
+    if not intervals:
+        return []
+    intervals.sort()
+    merged = []
+    for start, end in intervals:
+        if not merged or merged[-1][1] &lt; start:
+            merged.append([start, end])
+        else:
+            merged[-1][1] = max(merged[-1][1], end)
+    return merged</pre>
+
+Пример для [(8, 12), (1, 5), (2, 3), (5, 9)]:
+<pre>print(merge_intervals([(8, 12), (1, 5), (2, 3), (5, 9)]))
+# Output: [(1, 12)]</pre>
+
+Как обрабатывать паузы между клипами?</div>
+<p class="checked"><b>Проверка кода</b> Для этого примера Python возвращает <code>[[1, 12]]</code>. В комментарии модели результат записан как список кортежей.</p></article>
+<article id="example-1" class="real-thread" hidden>
+<h3>Две версии одной заметки</h3>
+<p class="real-question">В приложении возник конфликт версий. На ноутбуке заметку удалили, а на телефоне успели дописать важный текст. Обе версии уже сохранены. Напиши короткий текст окна конфликта без технических терминов. Дай заголовок, объяснение и две кнопки: сохранить правки отдельной копией или оставить заметку в корзине. В конце задай автору продукта один вопрос о сроке хранения.</p>
+<div class="responder"><img src="assets/logo.png" width="27" height="27" alt="">Ling 3.0 Tiny</div>
+<div class="real-answer"><strong>Конфликт версий заметки</strong>
+
+Вы удалили заметку на ноутбуке, но на телефоне сохранились изменения. Оба варианта доступны.
+
+<strong>Варианты действий:</strong>
+1. Сохранить правки отдельной копией
+2. Оставить заметку в корзине
+
+Какой срок хранения данных для вас?</div>
+</article></div>
+      </div>
+      <div class="wrap features" id="capabilities">
+        <h3>Возможности Kimi</h3>
+        <dl class="spec">
+          <div><dt><i data-lucide="folder"></i> Studio</dt><dd>Откройте папку проекта, редактируйте файлы и сравнивайте изменения в одном окне.</dd></div>
+          <div><dt><i data-lucide="audio-lines"></i> Голос</dt><dd>Whisper распознаёт речь, Supertonic озвучивает ответ. Расшифровка остаётся в чате.</dd></div>
+          <div><dt><i data-lucide="scan"></i> Экран</dt><dd>Выделите фрагмент для анализа. В звонке можно передавать один кадр на реплику.</dd></div>
+          <div><dt><i data-lucide="notebook-pen"></i> Контекст</dt><dd>Заметки памяти и инструкции проекта помогают уточнить запрос.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="get wrap" id="get" aria-labelledby="get-title">
+      <img src="assets/logo.png" width="68" height="68" alt="">
+      <h2 id="get-title">Kimi Desktop для Windows</h2>
+      <p>Скачать исходный код можно из приватного репозитория на GitHub.</p>
+      <div class="get-links">
+        <a class="btn primary" href="https://github.com/BaToN41cK/kimi-desktop/archive/refs/heads/main.zip" target="_blank" rel="noopener"><i data-lucide="download"></i> Исходники ZIP</a>
+        <a class="btn secondary" href="https://github.com/BaToN41cK/kimi-desktop/releases" target="_blank" rel="noopener">Релизы на GitHub <i data-lucide="arrow-up-right"></i></a>
+      </div>
+      <small>Нужен аккаунт GitHub с доступом к проекту. В ZIP находится код для самостоятельной сборки.</small>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a href="Kimi-Desktop.mp4" target="_blank" rel="noopener">Смотреть ролик · 0:37</a><span>Kimi Desktop <a href="https://github.com/BaToN41cK" target="_blank" rel="noopener">by BaToN41cK</a></span>
+    <a class="footer-up" href="#home">Наверх <i data-lucide="arrow-up"></i></a>
+  </footer>
+
+  <dialog class="demo" aria-label="Веб-демо Kimi Desktop">
+    <div class="demo-top">
+      <div><b>Kimi Desktop</b><span>Веб-демо</span></div>
+      <button class="demo-close" type="button" aria-label="Закрыть демо"><i data-lucide="x"></i></button>
+    </div>
+    <div class="demo-body"></div>
+    <p class="demo-note">В демо используются примеры ответов. Модели и функции Windows доступны в приложении.</p>
+  </dialog>
+</body>
+</html>
+
+
+
+
